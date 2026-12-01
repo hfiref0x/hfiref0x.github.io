@@ -18,10 +18,11 @@ Explore comprehensive syscall tables for various Windows architectures and versi
 #### Windows 10
 - [KiServiceTables](https://hfiref0x.github.io/sctables/X86_64/NT10_syscalls.html)
 - [W32pServiceTables](https://hfiref0x.github.io/sctables/X86_64/NT10_w32ksyscalls.html)
-- [IUM -  Isolated User Mode syscall table](https://hfiref0x.github.io/sctables/X86_64/NT10_iumsyscalls.html) 
+- [IUM - Isolated User Mode](https://hfiref0x.github.io/sctables/X86_64/NT10_iumsyscalls.html) 
 #### Windows 11
-- [KiServiceTables Windows 11](https://hfiref0x.github.io/sctables/X86_64/W11_syscalls.html)
-- [W32pServiceTables Windows 11](https://hfiref0x.github.io/sctables/X86_64/W11_w32ksyscalls.html)
+- [KiServiceTables](https://hfiref0x.github.io/sctables/X86_64/W11_syscalls.html)
+- [W32pServiceTables](https://hfiref0x.github.io/sctables/X86_64/W11_w32ksyscalls.html)
+- [IUM - Isolated User Mode](https://hfiref0x.github.io/sctables/X86_64/W11_iumsyscalls.html) 
 
 **ARM64 (Windows 10+)**
 
@@ -31,6 +32,7 @@ Explore comprehensive syscall tables for various Windows architectures and versi
 #### Windows 11
 - [KiServiceTables](https://hfiref0x.github.io/sctables/ARM64/W11_syscalls.html)
 - [W32pServiceTables](https://hfiref0x.github.io/sctables/ARM64/W11_w32ksyscalls.html)
+- [IUM - Isolated User Mode](https://hfiref0x.github.io/sctables/ARM64/W11_iumsyscalls.html)
 
 ---
 

@@ -1,1 +1,121 @@
-﻿<!DOCTYPE html><html><head><title>IUM System Service Table</title><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",sans-serif;line-height:1.4;color:#333;background-color:#fff;padding:0 5vw}table{margin:1em 0;border-collapse:collapse;border:.1em solid #d6d6d6;width:100%}caption{text-align:left;padding:.25em .5em .5em;font-size:1.2em;font-weight:700}th,td{padding:.25em .5em .25em 1em;vertical-align:text-top;text-align:left;text-indent:-.5em;border:.1em solid #d6d6d6}th{vertical-align:bottom;background-color:#666;color:#fff;position:sticky;top:0;z-index:2;cursor:pointer}tr:nth-child(even){background-color:rgba(0,0,0,.05)}tr:nth-child(odd){background-color:rgba(255,255,255,.05)}th[scope=row]{position:sticky;left:0;z-index:1;vertical-align:top;color:inherit;background-color:inherit;background:linear-gradient(90deg,transparent 0,transparent calc(100% - .05em),#d6d6d6 calc(100% - .05em),#d6d6d6 100%)}table:nth-of-type(2) th:not([scope=row]):first-child{left:0;z-index:3;background:linear-gradient(90deg,#666 0,#666 calc(100% - .05em),#ccc calc(100% - .05em),#ccc 100%)}th[scope=row]+td{min-width:24em}th[scope=row]{min-width:20em}body{padding-bottom:90vh}.search-box{margin:1em 0;padding:.5em;width:100%;max-width:500px;font-size:1em;border:1px solid #ccc;border-radius:4px}.filter-container{display:flex;flex-wrap:wrap;gap:10px;margin:15px 0}.filter-item{cursor:pointer;padding:5px 10px;background-color:#eee;border-radius:4px;font-size:.9em}.filter-item.active{background-color:#666;color:#fff}.filter-button{cursor:pointer;padding:5px 10px;background-color:#555;color:#fff;border:none;border-radius:4px;margin-left:10px}th.filtered{background-color:#4b9e4a}.col-hidden{display:none}.highlight-diff{background-color:rgba(255,235,59,.3)!important;font-weight:700;color:#d32f2f}.highlight-same{background-color:rgba(76,175,80,.2)!important}</style><script>function filterTable(){var t,e,n,l,r,i,o;for(t=document.getElementById("searchInput"),e=t.value.toUpperCase(),n=document.querySelector("table"),l=n.getElementsByTagName("tr"),i=1;i<l.length;i++)(r=l[i].getElementsByTagName("td")[1])&&((o=r.textContent||r.innerText).toUpperCase().indexOf(e)>-1?l[i].style.display="":l[i].style.display="none")}var activeColumns=[];function toggleColumnFilter(t){var e=activeColumns.indexOf(t);e>-1?activeColumns.splice(e,1):activeColumns.push(t);var n=document.querySelectorAll("table th");if(0===activeColumns.length){for(var l=2;l<n.length;l++)n[l].classList.remove("filtered"),toggleColumnVisibility(l,!0);return void clearHighlighting()}for(l=2;l<n.length;l++){var r=activeColumns.includes(l);n[l].classList.toggle("filtered",r),toggleColumnVisibility(l,r)}highlightDifferences()}function toggleColumnVisibility(t,e){for(var n=document.querySelector("table"),l=n.getElementsByTagName("tr"),r=0;r<l.length;r++){var i=0===r?l[r].getElementsByTagName("th"):l[r].getElementsByTagName("td");t<i.length&&(e?i[t].classList.remove("col-hidden"):i[t].classList.add("col-hidden"))}}function highlightDifferences(){if(!(activeColumns.length<=1)){for(var t=document.querySelector("table"),e=t.getElementsByTagName("tr"),n=1;n<e.length;n++){for(var l=e[n].getElementsByTagName("td"),r=[],i=0;i<activeColumns.length;i++){var o=activeColumns[i];if(o<l.length){var s=l[o].textContent.trim();s&&r.push(s)}}var a=r.length>0;for(i=1;i<r.length;i++)if(r[i]!==r[0]){a=!1;break}for(i=0;i<activeColumns.length;i++)if((o=activeColumns[i])<l.length&&l[o].textContent.trim()){l[o].classList.remove("highlight-diff","highlight-same"),a?r.length>1&&l[o].classList.add("highlight-same"):l[o].classList.add("highlight-diff")}}}}function clearHighlighting(){document.querySelectorAll(".highlight-diff, .highlight-same").forEach(function(t){t.classList.remove("highlight-diff","highlight-same")})}function setupColumnFilters(){var t=document.querySelectorAll("table th"),e=document.getElementById("filterContainer");for(var n=2;n<t.length;n++){var l=t[n].textContent,r=document.createElement("span");r.className="filter-item",r.textContent=l,r.setAttribute("data-column",n),r.onclick=function(){this.classList.toggle("active"),toggleColumnFilter(parseInt(this.getAttribute("data-column")))},e.appendChild(r)}var i=document.createElement("button");i.className="filter-button",i.textContent="Show All",i.onclick=function(){for(var e=document.querySelectorAll(".filter-item"),n=0;n<e.length;n++)e[n].classList.remove("active");activeColumns=[];for(var l=2;l<t.length;l++)t[l].classList.remove("filtered"),toggleColumnVisibility(l,!0);clearHighlighting()},e.appendChild(i)}window.onload=setupColumnFilters;</script></head><body><input type="text" id="searchInput" class="search-box" onkeyup="filterTable()" placeholder="Search for syscalls..."><div id="filterContainer" class="filter-container"><strong>Select:</strong></div><table><caption>IUM System Service Table</caption><tr><th>#</th><th>ServiceName</th><th>19045</th><th>25276</th><th>27823</th></tr><tr><td>1</td><td>IumAssignMemoryToSocDomain</td><td>134217728</td><td>134217728</td><td>134217728</td></tr><tr><td>2</td><td>IumAwaitSmc</td><td>134217729</td><td>134217729</td><td>134217729</td></tr><tr><td>3</td><td>IumCreateSecureDevice</td><td>134217730</td><td>134217730</td><td>134217730</td></tr><tr><td>4</td><td>IumCreateSecureSection</td><td>134217731</td><td>134217731</td><td>134217731</td></tr><tr><td>5</td><td>IumCreateSecureSectionSpecifyPages</td><td>134217732</td><td>134217732</td><td>134217732</td></tr><tr><td>6</td><td>IumCrypto</td><td>134217733</td><td>134217733</td><td>134217733</td></tr><tr><td>7</td><td>IumDmaMapMemory</td><td>134217734</td><td>134217734</td><td>134217734</td></tr><tr><td>8</td><td>IumEmitSmc</td><td>134217735</td><td>134217735</td><td>134217735</td></tr><tr><td>9</td><td>IumFlushSecureSectionBuffers</td><td>134217736</td><td>134217736</td><td>134217736</td></tr><tr><td>10</td><td>IumGetDmaEnabler</td><td>134217737</td><td>134217737</td><td>134217737</td></tr><tr><td>11</td><td>IumGetExposedSecureSection</td><td>134217738</td><td>134217738</td><td>134217738</td></tr><tr><td>12</td><td>IumGetIdk</td><td>134217739</td><td>134217739</td><td>134217739</td></tr><tr><td>13</td><td>IumMapSecureIo</td><td>134217740</td><td>134217740</td><td>134217740</td></tr><tr><td>14</td><td>IumOpenCurrentExtension</td><td>134217741</td><td>134217741</td><td>134217741</td></tr><tr><td>15</td><td>IumOpenSecureSection</td><td>134217742</td><td>134217742</td><td>134217742</td></tr><tr><td>16</td><td>IumPostMailbox</td><td>134217743</td><td>134217743</td><td>134217743</td></tr><tr><td>17</td><td>IumProtectSecureIo</td><td>134217744</td><td>134217744</td><td>134217744</td></tr><tr><td>18</td><td>IumQuerySecureDeviceInformation</td><td>134217745</td><td>134217745</td><td>134217745</td></tr><tr><td>19</td><td>IumSecureStorageGet</td><td>134217746</td><td>134217746</td><td>134217746</td></tr><tr><td>20</td><td>IumSecureStoragePut</td><td>134217747</td><td>134217747</td><td>134217747</td></tr><tr><td>21</td><td>IumSetDmaTargetProperties</td><td>134217748</td><td>134217748</td><td>134217748</td></tr><tr><td>22</td><td>IumSetPolicyExtension</td><td>134217749</td><td>134217749</td><td>134217749</td></tr><tr><td>23</td><td>IumUnmapSecureIo</td><td>134217750</td><td>134217750</td><td>134217750</td></tr><tr><td>24</td><td>IumUpdateSecureDeviceState</td><td>134217751</td><td>134217751</td><td>134217751</td></tr><tr><td>25</td><td>IumEnclaveUsesAttestedKeys</td><td></td><td></td><td>134217752</td></tr></table></body></html>
+﻿<!DOCTYPE html><html lang="en"><head><title>IUM (Isolated User Mode) System Service Table</title><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",sans-serif;line-height:1.4;color:#333;background-color:#fff;padding:0 5vw 90vh}
+h1{font-size:1.6em;margin:.8em 0 .2em}
+.scope{margin:0 0 1em;color:#444}
+.scope-badge{display:inline-block;padding:.05em .6em;margin-right:.5em;border-radius:4px;background:#666;color:#fff;font-weight:700}
+table{margin:1em 0;border-collapse:collapse;border:.1em solid #d6d6d6;width:100%}
+caption{text-align:left;padding:.25em .5em .5em;font-size:1.2em;font-weight:700}
+th,td{padding:.25em .5em .25em 1em;vertical-align:text-top;text-align:left;text-indent:-.5em;border:.1em solid #d6d6d6}
+th{vertical-align:bottom;background-color:#666;color:#fff;position:sticky;top:0;z-index:2}
+tr:nth-child(even){background-color:rgba(0,0,0,.05)}
+tr:nth-child(odd){background-color:rgba(255,255,255,.05)}
+.search-box{margin:1em 0;padding:.5em;width:100%;max-width:500px;font-size:1em;border:1px solid #ccc;border-radius:4px}
+.filter-container{display:flex;flex-wrap:wrap;gap:10px;margin:15px 0}
+.filter-item{cursor:pointer;padding:5px 10px;background-color:#eee;border-radius:4px;font-size:.9em}
+.filter-item.active{background-color:#666;color:#fff}
+.filter-button{cursor:pointer;padding:5px 10px;background-color:#555;color:#fff;border:none;border-radius:4px;margin-left:10px}
+th.filtered{background-color:#4b9e4a}
+.col-hidden{display:none}
+.highlight-diff{background-color:rgba(255,235,59,.3)!important;font-weight:700;color:#d32f2f}
+.highlight-same{background-color:rgba(76,175,80,.2)!important}</style><script>var activeColumns = [];
+
+function filterTable() {
+  var query = document.getElementById("searchInput").value.toUpperCase();
+  var rows = document.querySelector("table").getElementsByTagName("tr");
+  for (var i = 1; i < rows.length; i++) {
+    var cell = rows[i].getElementsByTagName("td")[1];
+    if (cell) {
+      rows[i].style.display = cell.textContent.toUpperCase().indexOf(query) > -1 ? "" : "none";
+    }
+  }
+}
+
+function setColumnVisibility(index, visible) {
+  var rows = document.querySelector("table").getElementsByTagName("tr");
+  for (var r = 0; r < rows.length; r++) {
+    var cells = r === 0 ? rows[r].getElementsByTagName("th") : rows[r].getElementsByTagName("td");
+    if (index < cells.length) {
+      cells[index].classList.toggle("col-hidden", !visible);
+    }
+  }
+}
+
+function clearHighlighting() {
+  document.querySelectorAll(".highlight-diff, .highlight-same").forEach(function (cell) {
+    cell.classList.remove("highlight-diff", "highlight-same");
+  });
+}
+
+function highlightDifferences() {
+  // Always start clean, otherwise highlights of the previous selection stay visible.
+  clearHighlighting();
+  if (activeColumns.length <= 1) return;
+
+  var rows = document.querySelector("table").getElementsByTagName("tr");
+  for (var r = 1; r < rows.length; r++) {
+    var cells = rows[r].getElementsByTagName("td");
+    var values = [];
+    activeColumns.forEach(function (c) {
+      if (c < cells.length) {
+        var value = cells[c].textContent.trim();
+        if (value) values.push(value);
+      }
+    });
+    if (values.length < 2) continue;
+
+    var same = values.every(function (v) { return v === values[0]; });
+    activeColumns.forEach(function (c) {
+      if (c < cells.length && cells[c].textContent.trim()) {
+        cells[c].classList.add(same ? "highlight-same" : "highlight-diff");
+      }
+    });
+  }
+}
+
+function toggleColumnFilter(index) {
+  var position = activeColumns.indexOf(index);
+  if (position > -1) activeColumns.splice(position, 1); else activeColumns.push(index);
+
+  var headers = document.querySelectorAll("table th");
+  for (var c = 2; c < headers.length; c++) {
+    var selected = activeColumns.indexOf(c) > -1;
+    headers[c].classList.toggle("filtered", selected);
+    setColumnVisibility(c, activeColumns.length === 0 || selected);
+  }
+  highlightDifferences();
+}
+
+function showAllColumns() {
+  document.querySelectorAll(".filter-item").forEach(function (chip) {
+    chip.classList.remove("active");
+  });
+  activeColumns = [];
+  var headers = document.querySelectorAll("table th");
+  for (var c = 2; c < headers.length; c++) {
+    headers[c].classList.remove("filtered");
+    setColumnVisibility(c, true);
+  }
+  clearHighlighting();
+}
+
+function setupColumnFilters() {
+  var headers = document.querySelectorAll("table th");
+  var container = document.getElementById("filterContainer");
+  for (var c = 2; c < headers.length; c++) {
+    var chip = document.createElement("span");
+    chip.className = "filter-item";
+    chip.textContent = headers[c].textContent;
+    chip.setAttribute("data-column", c);
+    chip.onclick = function () {
+      this.classList.toggle("active");
+      toggleColumnFilter(parseInt(this.getAttribute("data-column"), 10));
+    };
+    container.appendChild(chip);
+  }
+  var button = document.createElement("button");
+  button.className = "filter-button";
+  button.textContent = "Show All";
+  button.onclick = showAllColumns;
+  container.appendChild(button);
+}
+
+window.onload = setupColumnFilters;</script></head><body><header><h1>IUM (Isolated User Mode) System Service Table</h1><p class="scope"><span class="scope-badge">Scope: IUM</span>9 builds: 10240 – 19041 · 25 services</p></header><input type="text" id="searchInput" class="search-box" oninput="filterTable()" placeholder="Search for syscalls..." aria-label="Search for syscalls"><div id="filterContainer" class="filter-container"><strong>Select:</strong></div><table><caption>IUM (Isolated User Mode) System Service Table</caption><tr><th>#</th><th>ServiceName</th><th>10240</th><th>10586</th><th>14393</th><th>15063</th><th>16299</th><th>17134</th><th>17763</th><th>18362</th><th>19041</th></tr><tr><td>1</td><td>IumCrypto</td><td>134217731</td><td>134217730</td><td>134217730</td><td>134217730</td><td>134217730</td><td>134217733</td><td>134217733</td><td>134217733</td><td>134217733</td></tr><tr><td>2</td><td>IumGetIdk</td><td>134217728</td><td>134217728</td><td>134217733</td><td>134217735</td><td>134217735</td><td>134217739</td><td>134217739</td><td>134217739</td><td>134217739</td></tr><tr><td>3</td><td>IumPostMailbox</td><td>134217730</td><td>134217729</td><td>134217736</td><td>134217738</td><td>134217738</td><td>134217743</td><td>134217743</td><td>134217743</td><td>134217743</td></tr><tr><td>4</td><td>IumSecureStorageGet</td><td>134217733</td><td>134217732</td><td>134217738</td><td>134217741</td><td>134217741</td><td>134217746</td><td>134217746</td><td>134217746</td><td>134217746</td></tr><tr><td>5</td><td>IumSecureStoragePut</td><td>134217732</td><td>134217731</td><td>134217739</td><td>134217742</td><td>134217742</td><td>134217747</td><td>134217747</td><td>134217747</td><td>134217747</td></tr><tr><td>6</td><td>IumSetTrustletInstance</td><td>134217729</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>7</td><td>IumCreateSecureDevice</td><td></td><td></td><td>134217728</td><td>134217728</td><td>134217728</td><td>134217730</td><td>134217730</td><td>134217730</td><td>134217730</td></tr><tr><td>8</td><td>IumCreateSecureSection</td><td></td><td></td><td>134217729</td><td>134217729</td><td>134217729</td><td>134217731</td><td>134217731</td><td>134217731</td><td>134217731</td></tr><tr><td>9</td><td>IumDmaMapMemory</td><td></td><td></td><td>134217731</td><td>134217731</td><td>134217731</td><td>134217734</td><td>134217734</td><td>134217734</td><td>134217734</td></tr><tr><td>10</td><td>IumGetDmaEnabler</td><td></td><td></td><td>134217732</td><td>134217733</td><td>134217733</td><td>134217737</td><td>134217737</td><td>134217737</td><td>134217737</td></tr><tr><td>11</td><td>IumMapSecureIo</td><td></td><td></td><td>134217734</td><td>134217736</td><td>134217736</td><td>134217740</td><td>134217740</td><td>134217740</td><td>134217740</td></tr><tr><td>12</td><td>IumOpenSecureSection</td><td></td><td></td><td>134217735</td><td>134217737</td><td>134217737</td><td>134217742</td><td>134217742</td><td>134217742</td><td>134217742</td></tr><tr><td>13</td><td>IumProtectSecureIo</td><td></td><td></td><td>134217737</td><td>134217739</td><td>134217739</td><td>134217744</td><td>134217744</td><td>134217744</td><td>134217744</td></tr><tr><td>14</td><td>IumQuerySecureDeviceInformation</td><td></td><td></td><td>134217740</td><td>134217740</td><td>134217740</td><td>134217745</td><td>134217745</td><td>134217745</td><td>134217745</td></tr><tr><td>15</td><td>IumUnmapSecureIo</td><td></td><td></td><td>134217741</td><td>134217743</td><td>134217743</td><td>134217750</td><td>134217750</td><td>134217750</td><td>134217750</td></tr><tr><td>16</td><td>IumUpdateSecureDeviceState</td><td></td><td></td><td>134217742</td><td>134217744</td><td>134217744</td><td>134217751</td><td>134217751</td><td>134217751</td><td>134217751</td></tr><tr><td>17</td><td>IumFlushSecureSectionBuffers</td><td></td><td></td><td></td><td>134217732</td><td>134217732</td><td>134217736</td><td>134217736</td><td>134217736</td><td>134217736</td></tr><tr><td>18</td><td>IumGetExposedSecureSection</td><td></td><td></td><td></td><td>134217734</td><td>134217734</td><td>134217738</td><td>134217738</td><td>134217738</td><td>134217738</td></tr><tr><td>19</td><td>IumAssignMemoryToSocDomain</td><td></td><td></td><td></td><td></td><td></td><td>134217728</td><td>134217728</td><td>134217728</td><td>134217728</td></tr><tr><td>20</td><td>IumAwaitSmc</td><td></td><td></td><td></td><td></td><td></td><td>134217729</td><td>134217729</td><td>134217729</td><td>134217729</td></tr><tr><td>21</td><td>IumCreateSecureSectionSpecifyPages</td><td></td><td></td><td></td><td></td><td></td><td>134217732</td><td>134217732</td><td>134217732</td><td>134217732</td></tr><tr><td>22</td><td>IumEmitSmc</td><td></td><td></td><td></td><td></td><td></td><td>134217735</td><td>134217735</td><td>134217735</td><td>134217735</td></tr><tr><td>23</td><td>IumOpenCurrentExtension</td><td></td><td></td><td></td><td></td><td></td><td>134217741</td><td>134217741</td><td>134217741</td><td>134217741</td></tr><tr><td>24</td><td>IumSetDmaTargetProperties</td><td></td><td></td><td></td><td></td><td></td><td>134217748</td><td>134217748</td><td>134217748</td><td>134217748</td></tr><tr><td>25</td><td>IumSetPolicyExtension</td><td></td><td></td><td></td><td></td><td></td><td>134217749</td><td>134217749</td><td>134217749</td><td>134217749</td></tr></table></body></html>
